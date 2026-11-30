@@ -16,19 +16,19 @@ data class FraudScanResult(
 object FraudDetector {
 
     private val credentialPatterns = listOf(
-        Regex("\b(otp|o\.t\.p|one[- ]?time[- ]?password|verification[- ]?code|bank[- ]?otp)\b", RegexOption.IGNORE_CASE),
-        Regex("\b(atm[- ]?pin|upi[- ]?pin|mpin|tpin|pin[- ]?number|enter[- ]?pin|share[- ]?pin)\b", RegexOption.IGNORE_CASE),
-        Regex("\b(password|passcode|login[- ]?password|netbanking[- ]?password)\b", RegexOption.IGNORE_CASE),
-        Regex("\b(cvv|cvc|card[- ]?number|debit[- ]?card|credit[- ]?card|expiry[- ]?date)\b", RegexOption.IGNORE_CASE)
+        Regex("""\b(otp|o\.t\.p|one[- ]?time[- ]?password|verification[- ]?code|bank[- ]?otp)\b""", RegexOption.IGNORE_CASE),
+        Regex("""\b(atm[- ]?pin|upi[- ]?pin|mpin|tpin|pin[- ]?number|enter[- ]?pin|share[- ]?pin)\b""", RegexOption.IGNORE_CASE),
+        Regex("""\b(password|passcode|login[- ]?password|netbanking[- ]?password)\b""", RegexOption.IGNORE_CASE),
+        Regex("""\b(cvv|cvc|card[- ]?number|debit[- ]?card|credit[- ]?card|expiry[- ]?date)\b""", RegexOption.IGNORE_CASE)
     )
 
     private val suspiciousLinkPatterns = listOf(
-        Regex("(https?://[^\s]*(kyc|verify|reward|prize|refund|bank|upi|claim|lottery|paytm-?verify|gpay-?verify)[^\s]*)", RegexOption.IGNORE_CASE),
-        Regex("\b(click[- ]?this[- ]?link|urgent[- ]?kyc|account[- ]?blocked|verify[- ]?now|collect[- ]?request)\b", RegexOption.IGNORE_CASE)
+        Regex("""(https?://[^\s]*(kyc|verify|reward|prize|refund|bank|upi|claim|lottery|paytm-?verify|gpay-?verify)[^\s]*)""", RegexOption.IGNORE_CASE),
+        Regex("""\b(click[- ]?this[- ]?link|urgent[- ]?kyc|account[- ]?blocked|verify[- ]?now|collect[- ]?request)\b""", RegexOption.IGNORE_CASE)
     )
 
     private val paymentPatterns = listOf(
-        Regex("\b(send[- ]?money|transfer[- ]?money|pay[- ]?me|upi[- ]?id|payment[- ]?failed|payment[- ]?pending|bank[- ]?account|ifsc|gpay|phonepe|paytm|refund)\b", RegexOption.IGNORE_CASE)
+        Regex("""\b(send[- ]?money|transfer[- ]?money|pay[- ]?me|upi[- ]?id|payment[- ]?failed|payment[- ]?pending|bank[- ]?account|ifsc|gpay|phonepe|paytm|refund)\b""", RegexOption.IGNORE_CASE)
     )
 
     fun scan(message: String): FraudScanResult {
