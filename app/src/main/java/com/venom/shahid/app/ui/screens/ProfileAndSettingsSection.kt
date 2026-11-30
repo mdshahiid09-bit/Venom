@@ -48,6 +48,7 @@ import com.venom.shahid.app.data.prefs.VenomPreferences
 import com.venom.shahid.app.ui.VenomViewModel
 import com.venom.shahid.app.ui.components.VenomIcon
 import com.venom.shahid.app.ui.theme.VenomAmber
+import com.venom.shahid.app.util.DeveloperInfo
 import com.venom.shahid.app.util.PermissionHelper
 
 @Composable
@@ -362,8 +363,18 @@ private fun SettingsAndPermissionsTab(vm: VenomViewModel) {
                 }
             }
         }
+
+        // Hard-Coded Developer Details
+        Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Developer Details", style = MaterialTheme.typography.titleMedium)
+                Text("Developer Name: ${DeveloperInfo.DEVELOPER_NAME}", style = MaterialTheme.typography.bodyMedium)
+                Text("Application: ${DeveloperInfo.APP_NAME} (${DeveloperInfo.PACKAGE_ID})", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
+
 
 @Composable
 private fun ToggleRow(

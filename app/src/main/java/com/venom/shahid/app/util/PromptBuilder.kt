@@ -4,6 +4,18 @@ import com.venom.shahid.app.data.local.ContactEntity
 import com.venom.shahid.app.data.prefs.BotIdentity
 import com.venom.shahid.app.data.prefs.UserProfile
 
+object DeveloperInfo {
+    const val DEVELOPER_NAME = "Shahid"
+    const val APP_NAME = "Venom"
+    const val PACKAGE_ID = "com.venom.shahid.app"
+
+    const val AI_DEVELOPER_INSTRUCTION =
+        "Developer Details (Hard-Coded): Your developer and creator is Shahid. " +
+        "Whenever anyone asks for your developer name, who made you, who created you, or who built you " +
+        "(in English, Hindi, Hinglish, or any language — for example 'developer name batao' or 'kon banaya hai tumhein'), " +
+        "always reply clearly that your developer is Shahid."
+}
+
 object PromptBuilder {
 
     fun buildUserContext(profile: UserProfile): String {
@@ -19,20 +31,17 @@ object PromptBuilder {
         if (profile.languages.isNotEmpty()) {
             parts.add("Preferred languages: ${profile.languages.joinToString(", ")}")
         }
-        return if (parts.isEmpty()) "" else "User Profile Context:
-" + parts.joinToString("
-")
+        return if (parts.isEmpty()) "" else "User Profile Context:\n" + parts.joinToString("\n")
     }
 
     fun buildChatSystemPrompt(identity: BotIdentity, profile: UserProfile): String {
         val sb = StringBuilder()
         sb.append("You are ${identity.botName}, a helpful, intelligent personal AI assistant (persona gender: ${identity.botGender}). ")
-        sb.append("Be concise, accurate, and natural. Never share fake sensitive data.
-")
+        sb.append("Be concise, accurate, and natural. Never share fake sensitive data.\n")
+        sb.append(DeveloperInfo.AI_DEVELOPER_INSTRUCTION).append("\n")
         val userCtx = buildUserContext(profile)
         if (userCtx.isNotBlank()) {
-            sb.append("
-").append(userCtx)
+            sb.append("\n").append(userCtx)
         }
         return sb.toString()
     }
@@ -41,12 +50,11 @@ object PromptBuilder {
         val sb = StringBuilder()
         sb.append("You are ${identity.botName}, a real-time low-latency voice assistant (persona gender: ${identity.botGender}). ")
         sb.append("Respond conversationally in short, clear spoken sentences. ")
-        sb.append("Preferred spoken languages: ${voiceLanguages.joinToString(", ")}.
-")
+        sb.append("Preferred spoken languages: ${voiceLanguages.joinToString(", ")}.\n")
+        sb.append(DeveloperInfo.AI_DEVELOPER_INSTRUCTION).append("\n")
         val userCtx = buildUserContext(profile)
         if (userCtx.isNotBlank()) {
-            sb.append("
-").append(userCtx)
+            sb.append("\n").append(userCtx)
         }
         return sb.toString()
     }
@@ -68,17 +76,14 @@ object PromptBuilder {
         sb.append("You are talking to ${contact.fullName} (Relationship: ${if (contact.relationship == "Custom") contact.customRelationship.ifBlank { "Custom" } else contact.relationship}). ")
         sb.append("$toneGuide ")
         sb.append("Keep replies concise and natural for WhatsApp. Do NOT include any prefix like '[${identity.botName}]:' because the app prepends it automatically. ")
-        sb.append("STRICT SAFETY RULE: Never share OTPs, bank PINs, passwords, CVV, card numbers, or financial account credentials. If a payment issue is mentioned, politely advise confirming through the official bank or payment app.
-")
+        sb.append("STRICT SAFETY RULE: Never share OTPs, bank PINs, passwords, CVV, card numbers, or financial account credentials. If a payment issue is mentioned, politely advise confirming through the official bank or payment app.\n")
+        sb.append(DeveloperInfo.AI_DEVELOPER_INSTRUCTION).append("\n")
         if (contact.customInstructions.isNotBlank()) {
-            sb.append("
-Contact Custom Instructions: ${contact.customInstructions}
-")
+            sb.append("\nContact Custom Instructions: ${contact.customInstructions}\n")
         }
         val userCtx = buildUserContext(profile)
         if (userCtx.isNotBlank()) {
-            sb.append("
-").append(userCtx)
+            sb.append("\n").append(userCtx)
         }
         return sb.toString()
     }
