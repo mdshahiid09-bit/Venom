@@ -1,0 +1,3 @@
+-keep class com.venom.shahid.app.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
